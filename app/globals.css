@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Warm Social Theme - Dark Teal & Coral */
+  --color-bg: #0f4c5c;
+  --color-fg: #ffffff;
+  --color-accent: #ff6b6b;
+  --color-primary: #e76f51;
+  --color-surface: #1a5f7a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b8d4e0;
+  
+  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-sm: 6px;
+  
+  --spacing-lg: 20px;
+  --spacing-md: 12px;
+  --spacing-sm: 8px;
+}
+
+[data-theme="celo"] {
+  --color-bg: #000000;
+  --color-fg: #ffffff;
+  --color-accent: #fbcc5c;
+  --color-primary: #fbcc5c;
+  --color-surface: #1a1a1a;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cccccc;
+  --radius-lg: 4px;
+  --radius-md: 4px;
+  --radius-sm: 2px;
+}
+
+[data-theme="solana"] {
+  --color-bg: #1a0b2e;
+  --color-fg: #ffffff;
+  --color-accent: #9945ff;
+  --color-primary: #14f195;
+  --color-surface: #2d1b4e;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #b8a9d4;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 4px;
+}
+
+[data-theme="base"] {
+  --color-bg: #0052ff;
+  --color-fg: #ffffff;
+  --color-accent: #0052ff;
+  --color-primary: #0052ff;
+  --color-surface: #1a5cff;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cce0ff;
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+[data-theme="coinbase"] {
+  --color-bg: #0a0b0d;
+  --color-fg: #ffffff;
+  --color-accent: #0052ff;
+  --color-primary: #0052ff;
+  --color-surface: #1a1d23;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #9ca3af;
+  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-sm: 6px;
+}
+
+@layer base {
+  * {
+    @apply border-gray-200;
+  }
+  
+  body {
+    @apply bg-bg text-fg;
+    font-feature-settings: "rlig" 1, "calt" 1;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+  }
+}
+
+@layer components {
+  .glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+  
+  .btn-primary {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all duration-200 shadow-lg;
+  }
+  
+  .btn-secondary {
+    @apply bg-surface text-fg px-6 py-3 rounded-lg font-medium hover:opacity-90 transition-all duration-200;
+  }
+  
+  .event-card {
+    @apply glass-card p-4 rounded-lg hover:bg-opacity-10 transition-all duration-200 cursor-pointer;
+  }
+  
+  .community-card {
+    @apply glass-card p-4 rounded-lg hover:bg-opacity-10 transition-all duration-200;
+  }
+}

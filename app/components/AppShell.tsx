@@ -1,6 +1,6 @@
 'use client';
 
-import { Home, Calendar, Users, Ticket, User } from 'lucide-react';
+import { Home, Calendar, Users, Ticket, User, QrCode } from 'lucide-react';
 import { useState } from 'react';
 import Link from 'next/link';
 
@@ -16,6 +16,7 @@ export function AppShell({ children }: AppShellProps) {
     { id: 'events', icon: Calendar, label: 'Events', href: '/events' },
     { id: 'communities', icon: Users, label: 'Communities', href: '/communities' },
     { id: 'tickets', icon: Ticket, label: 'Tickets', href: '/tickets' },
+    { id: 'validate', icon: QrCode, label: 'Validate', href: '/validate' },
     { id: 'profile', icon: User, label: 'Profile', href: '/profile' },
   ];
 

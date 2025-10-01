@@ -69,6 +69,206 @@ lib/
 - **Border Radius**: 16px (soft, rounded)
 - **Typography**: System fonts with proper hierarchy
 
+## API Documentation
+
+### Events API
+
+#### GET /api/events
+Fetch events with optional filtering.
+
+**Query Parameters:**
+- `category` (optional): Filter by event category
+- `search` (optional): Search in event name, description, or location
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "eventId": "string",
+      "eventName": "string",
+      "description": "string",
+      "dateTime": "string",
+      "location": "string",
+      "ticketPrice": "string",
+      "currentTickets": number,
+      "maxTickets": number,
+      "category": "string",
+      "image": "string",
+      "organizerAddress": "string",
+      "tokenContractAddress": "string"
+    }
+  ]
+}
+```
+
+#### POST /api/events
+Create a new event.
+
+**Request Body:**
+```json
+{
+  "eventName": "string",
+  "description": "string",
+  "dateTime": "string",
+  "location": "string",
+  "ticketPrice": "string",
+  "maxTickets": number,
+  "category": "string"
+}
+```
+
+### Tickets API
+
+#### GET /api/tickets
+Fetch user tickets.
+
+**Query Parameters:**
+- `ownerAddress`: Wallet address of the ticket owner
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "ticketId": "string",
+      "eventId": "string",
+      "ownerAddress": "string",
+      "issuanceTimestamp": number,
+      "isValid": boolean,
+      "eventName": "string",
+      "date": "string",
+      "location": "string"
+    }
+  ]
+}
+```
+
+#### POST /api/tickets
+Purchase a ticket.
+
+**Request Body:**
+```json
+{
+  "eventId": "string",
+  "ownerAddress": "string",
+  "eventName": "string",
+  "date": "string",
+  "location": "string"
+}
+```
+
+#### PUT /api/tickets
+Validate a ticket.
+
+**Request Body:**
+```json
+{
+  "ticketId": "string"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": {
+    "ticketId": "string",
+    "isValid": boolean,
+    "eventName": "string",
+    "ownerAddress": "string"
+  }
+}
+```
+
+### Communities API
+
+#### GET /api/communities
+Fetch communities with optional filtering.
+
+**Query Parameters:**
+- `topic` (optional): Filter by community topic
+- `search` (optional): Search in community name or description
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "communityId": "string",
+      "communityName": "string",
+      "description": "string",
+      "topic": "string",
+      "members": number
+    }
+  ]
+}
+```
+
+#### POST /api/communities
+Join a community.
+
+**Request Body:**
+```json
+{
+  "communityId": "string",
+  "userAddress": "string"
+}
+```
+
+### AI Recommendations API
+
+#### POST /api/ai/recommendations
+Get AI-powered event recommendations.
+
+**Request Body:**
+```json
+{
+  "userPreferences": ["string"],
+  "pastEvents": ["string"],
+  "location": "string"
+}
+```
+
+**Response:**
+```json
+{
+  "success": true,
+  "data": [
+    {
+      "eventName": "string",
+      "description": "string",
+      "category": "string",
+      "price": "string",
+      "reasoning": "string"
+    }
+  ]
+}
+```
+
+## Environment Variables
+
+Create a `.env.local` file with the following variables:
+
+```bash
+# Required: OnchainKit API Key
+NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_onchainkit_api_key
+
+# Optional: OpenAI API Key for AI recommendations
+OPENAI_API_KEY=your_openai_api_key
+
+# Optional: Upstash Redis for caching
+UPSTASH_REDIS_REST_URL=your_redis_url
+UPSTASH_REDIS_REST_TOKEN=your_redis_token
+```
+
+## Deployment
+
+This app is designed to run as a Base Mini App. Deploy to Vercel or any Next.js compatible platform.
+
 ## License
 
 MIT

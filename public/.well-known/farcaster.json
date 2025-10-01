@@ -1,0 +1,30 @@
+{
+  "accountAssociation": {
+    "header": "",
+    "payload": "",
+    "signature": ""
+  },
+  "frame": {
+    "version": "1",
+    "name": "EventSphere",
+    "subtitle": "Built with Zara",
+    "description": "EventSphere is a Base Mini App built with Zara.",
+    "iconUrl": "https://0co.to/images/zara-2.png",
+    "homeUrl": "https://b09214a3b1054d4492fd66f18fe71532-2enl.vercel.app",
+    "splashImageUrl": "https://b09214a3b1054d4492fd66f18fe71532-2enl.vercel.app/splash.png",
+    "splashBackgroundColor": "#000000",
+    "heroImageUrl": "https://b09214a3b1054d4492fd66f18fe71532-2enl.vercel.app/image.png",
+    "tagline": "EventSphere",
+    "screenshotUrls": [
+      "https://b09214a3b1054d4492fd66f18fe71532-2enl.vercel.app/screenshot.png",
+      "https://b09214a3b1054d4492fd66f18fe71532-2enl.vercel.app/screenshot.png"
+    ],
+    "primaryCategory": "social",
+    "tags": [
+      "base",
+      "miniapp",
+      "onchainkit"
+    ],
+    "webhookUrl": "https://b09214a3b1054d4492fd66f18fe71532-2enl.vercel.app/api/webhook"
+  }
+}
